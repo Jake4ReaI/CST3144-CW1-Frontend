@@ -5,29 +5,30 @@ Coursework 1 Front End and Back End.
 - After School Classes lesson store
 - Vue.js 2
 - Links:
-  - Front end GitHub repository: https://github.com/Jake4ReaI/CST3144-CW1-Frontend
-  - GitHub Pages: https://jake4reai.github.io/CST3144-CW1-Frontend/
-  - Back end GitHub repository: https://github.com/Jake4ReaI/CST3144-CW1-Backend
-  - Render route that returns all lessons: https://m01033570-cst3144-cw1-afterschoolwebstore.onrender.com/collection/lessons
+  - [Vue.js App] GitHub repository: https://github.com/Jake4ReaI/CST3144-CW1-Frontend
+  - [Vue.js App] GitHub Pages: https://jake4reai.github.io/CST3144-CW1-Frontend/
+  - [Express.js App] GitHub repository: https://github.com/Jake4ReaI/CST3144-CW1-Backend
+  - [Express.js App] Render route that returns all the lessons: https://m01033570-cst3144-cw1-afterschoolwebstore.onrender.com/collection/lessons
 - Lesson list of 10 lessons, loaded from the back end with fetch (GET), with:
   - Subject
   - Description
   - Location
+  - Teachers
   - Price
   - Available stock, starting at 5 per lesson
-  - Lesson-specific Font Awesome icon
-- Search box on the lesson page that matches subject, location, price or stock
-- Sort lessons by:
+  - Static Images Served
+- Search box on the lesson page that sends a search to the back end with fetch and shows the lessons whose subject, location, price, stock and teacher name match
+- Sorting function lessons by:
   - Subject
   - Location
   - Price
   - Stock
   - Teachers
-- Sort order for every option:
+- Sort order:
   - Ascending
   - Descending
-- Add lessons to the cart
-- Add to Cart button stays visible and is disabled when no stock remains
+- Adding lessons to the cart
+- Add to Cart that is visible and remains disabled if no stock remains
 - Cart button:
   - Shows the number of items in the cart
   - Disabled if the cart is empty on the lesson page
@@ -59,15 +60,18 @@ Coursework 1 Front End and Back End.
 - Node.js server using Express.js
 - MongoDB Atlas database (AfterschoolWebstore)
 - Collections:
-  - lessons
+  - lessons: id, subject, location, description, price, icon and stock
   - orders: name, phone, lesson IDs and number of spaces
   - teachers: first name, last name and the IDs of the lessons they teach
 - Logger middleware that prints every request to the server console
-- Static file middleware that returns lesson images, or an error message if the image does not exist
+- Static file middleware that will return lesson images from the images folder in git hub, or "File not found!" if the image does not exist (for example /image/calculator.png)
 - API routes:
   - GET /collection/:collectionName returns every document in a collection
   - GET /collection/:collectionName/:id returns one document
-  - POST /collection/:collectionName adds a new document, such as an order
+  - POST /collection/:collectionName adds a new document, example being an order
   - PUT /collection/:collectionName/:id updates any field of a document, such as a lesson's stock
   - DELETE /collection/:collectionName/:id deletes a document
-- Hosted with Render, with the MongoDB connection string kept in the MONGODB_URI 
+  - GET /search?q= returns the lessons whose subject, location, price, stock or teacher name contain the search text
+  - GET /enrolment/:lessonid returns how many spaces have been bought for a lesson
+- Hosted on Render, with the MongoDB connection string as mongo uri environment variable
+- Lesson icons and images from Font Awesome Free 7.3.1 
