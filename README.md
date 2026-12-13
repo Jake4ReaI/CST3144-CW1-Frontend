@@ -16,6 +16,7 @@ Coursework 1 Front End and Back End.
   - Teachers
   - Price
   - Available stock, starting at 5 per lesson
+  - Rating, shown as stars
   - Static Images Served
 - Search box on the lesson page that sends a search to the back end with fetch and shows the lessons whose subject, location, price, stock and teacher name match
 - Sorting function lessons by:
@@ -60,7 +61,7 @@ Coursework 1 Front End and Back End.
 - Node.js server using Express.js
 - MongoDB Atlas database (AfterschoolWebstore)
 - Collections:
-  - lessons: id, subject, location, description, price, icon and stock
+  - lessons: id, subject, location, description, price, icon, stock and rating
   - orders: name, phone, lesson IDs and number of spaces
   - teachers: first name, last name and the IDs of the lessons they teach
 - Logger middleware that prints every request to the server console
