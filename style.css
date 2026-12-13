@@ -207,3 +207,7 @@ main {
     background-color: #fff6d6;
     border-left: 6px solid #ffd23f;
 }
+
+.lesson-rating {
+    font-size: 13px;
+}

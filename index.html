@@ -47,6 +47,9 @@
                 <p class="lesson-teacher" v-text="'Teacher: ' + teacherName(lesson)"></p>
                 <p class="lesson-price" v-text="'Price: $' + lesson.price"></p>
                 <p class="lesson-stock" v-text="'Stock: ' + lesson.Stock"></p>
+                <p class="lesson-rating">
+                    Rating: <span v-for="star in lesson.rating" class="fa-solid fa-star"></span>
+                </p>
                 <button v-if="canAddToCart(lesson)" v-on:click="addToCart(lesson)">Add to Cart</button>
                 <button v-else disabled>Add to Cart</button>
             </div>
